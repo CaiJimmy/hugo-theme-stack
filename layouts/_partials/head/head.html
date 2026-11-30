@@ -11,7 +11,11 @@
 {{ with .Params.canonicalUrl }}
 <link rel="canonical" href="{{ . }}">
 {{ else }}
-<link rel="canonical" href="{{ .Permalink }}">
+{{- $canonical := .Permalink -}}
+{{- with partial "helper/paginator.html" . -}}
+    {{- if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end -}}
+{{- end }}
+<link rel="canonical" href="{{ $canonical }}">
 {{ end }}
 
 {{- partial "head/custom-font.html" . -}}
