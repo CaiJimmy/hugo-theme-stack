@@ -24,7 +24,7 @@
     gap: var(--spacing-md);
     pointer-events: auto;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
@@ -71,7 +71,7 @@
         text-decoration: underline;
     }
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         margin-left: auto;
         align-self: center;
     }
@@ -85,28 +85,28 @@
     cursor: pointer;
     transition: all 0.2s ease;
     border: none;
+}
 
-    &--primary {
-        background: var(--accent-color);
-        color: var(--accent-color-text);
+.cookie-btn--primary {
+    background: var(--accent-color);
+    color: var(--accent-color-text);
 
-        &:hover {
-            background: var(--accent-color-darker);
-        }
-    }
-
-    &--secondary {
-        background: transparent;
-        color: var(--card-text-color-main);
-        border: 1.5px solid var(--card-separator-color);
-
-        &:hover {
-            background: var(--card-background-selected);
-        }
+    &:hover {
+        background: var(--accent-color-darker);
     }
 }
 
-// Cookie settings panel
+.cookie-btn--secondary {
+    background: transparent;
+    color: var(--card-text-color-main);
+    border: 1.5px solid var(--card-separator-color);
+
+    &:hover {
+        background: var(--card-background-selected);
+    }
+}
+
+/* Cookie settings panel */
 .cookie-settings {
     padding-top: 20px;
     border-top: 1.5px solid var(--card-separator-color);
@@ -120,13 +120,13 @@
         font-size: 1.6rem;
         margin: 0 0 var(--spacing-md) 0;
     }
+}
 
-    &__actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: var(--spacing-sm);
-        margin-top: var(--spacing-lg);
-    }
+.cookie-settings__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
 }
 
 .cookie-category {
@@ -169,7 +169,7 @@
     }
 }
 
-// Footer link for reopening settings
+/* Footer link for reopening settings */
 .cookie-settings-link {
     display: inline-block;
     color: var(--body-text-color);
@@ -185,9 +185,11 @@
     }
 }
 
-// Comments placeholder when consent not given
+/* Comments placeholder when consent not given */
 .consent-placeholder {
-    @include card-style;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border-radius: var(--card-border-radius);
     padding: var(--card-padding);
     text-align: center;
     color: var(--card-text-color-secondary);

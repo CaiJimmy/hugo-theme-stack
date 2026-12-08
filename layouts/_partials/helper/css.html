@@ -1,0 +1,13 @@
+{{- /*
+    Bundle and minify a stylesheet from the assets directory with Hugo's built-in css.Build (esbuild).
+    Nesting and other modern syntax are lowered for the browser targets below.
+
+    Usage: {{ $style := partial "helper/css.html" (dict "path" "css/style.css") }}
+    Optional "importContext": resources that @import statements resolve to before the filesystem.
+*/ -}}
+{{- $target := slice "chrome115" "edge115" "firefox116" "ios16.4" "safari16.4" -}}
+{{- $opts := dict "minify" true "target" $target -}}
+{{- with .importContext -}}
+    {{- $opts = merge $opts (dict "importContext" .) -}}
+{{- end -}}
+{{- return (resources.Get .path | css.Build $opts) -}}

@@ -1,10 +1,15 @@
 /*
+*   Breakpoints (media queries cannot use custom properties, so these values are written out in each @media):
+*   sm: 640px, md: 768px, lg: 1024px, xl: 1280px, 2xl: 1536px
+*/
+
+/*
 *   Global style
 */
 :root {
     --main-top-padding: 35px;
 
-    @include respond(xl) {
+    @media (min-width: 1280px) {
         --main-top-padding: 50px;
     }
 
@@ -53,17 +58,17 @@
 
     --card-padding: 20px;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         --card-padding: 25px;
     }
 
-    @include respond(xl) {
+    @media (min-width: 1280px) {
         --card-padding: 30px;
     }
 
     --small-card-padding: 25px 20px;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         --small-card-padding: 25px;
     }
 
@@ -84,7 +89,7 @@
     --article-font-family: var(--base-font-family);
     --article-font-size: 1.6rem;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         --article-font-size: 1.7rem;
     }
 
@@ -162,7 +167,7 @@
     --menu-icon-separation: 40px;
     --container-padding: 15px;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         --container-padding: 20px;
     }
 
@@ -180,11 +185,11 @@
     /* Article image height variables */
     --article-image-height: 150px;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         --article-image-height: 200px;
     }
 
-    @include respond(xl) {
+    @media (min-width: 1280px) {
         --article-image-height: 250px;
     }
 
@@ -207,7 +212,7 @@
     /* Article compact image size */
     --article-compact-image-size: 50px;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         --article-compact-image-size: 60px;
     }
 

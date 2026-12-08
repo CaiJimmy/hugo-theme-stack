@@ -8,19 +8,11 @@
 #------------------------------------------------------------------------------
 
 main() {
-  DART_SASS_VERSION=1.108.2
   GO_VERSION=1.25.5
   HUGO_VERSION=0.171.2
   NODE_VERSION=24.12.0
 
   export TZ=Europe/Oslo
-
-  # Install Dart Sass
-  echo "Installing Dart Sass ${DART_SASS_VERSION}..."
-  curl -sLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-  tar -C "${HOME}/.local" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-  rm "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-  export PATH="${HOME}/.local/dart-sass:${PATH}"
 
   # Install Go
   echo "Installing Go ${GO_VERSION}..."
@@ -46,7 +38,6 @@ main() {
 
   # Verify installations
   echo "Verifying installations..."
-  echo Dart Sass: "$(sass --version)"
   echo Go: "$(go version)"
   echo Hugo: "$(hugo version)"
   echo Node.js: "$(node --version)"

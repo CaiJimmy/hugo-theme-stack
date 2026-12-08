@@ -1,4 +1,4 @@
-{{- $style := resources.Get "scss/partials/comments/artalk.scss" | toCSS (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import")) | minify -}}
+{{- $style := partial "helper/css.html" (dict "path" "css/partials/comments/artalk.css") -}}
 {{- with .Site.Params.comments.artalk -}}
 <link rel="stylesheet" href="{{ hugo.Data.external.Artalk.Style }}">
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">

@@ -20,7 +20,9 @@
         gap: var(--spacing-sm);
 
         a {
-            @include card-style;
+            background-color: var(--card-background);
+            box-shadow: var(--shadow-l1);
+            border-radius: var(--card-border-radius);
             border-radius: var(--tag-border-radius);
             padding: 8px 20px;
             color: var(--card-text-color-main);
@@ -37,7 +39,9 @@
 /* Archives widget */
 .widget.archives {
     .widget-archive--list {
-        @include card-style;
+        background-color: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        border-radius: var(--card-border-radius);
     }
 
     .archives-year {

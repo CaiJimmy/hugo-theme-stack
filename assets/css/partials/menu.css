@@ -111,7 +111,7 @@
         right: auto;
     }
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         display: none;
     }
 
@@ -141,7 +141,7 @@
 
     padding: var(--spacing-2xl);
 
-    @include respond(xl) {
+    @media (min-width: 1280px) {
         padding: 15px 0;
     }
 
@@ -150,7 +150,7 @@
         flex-direction: column;
         gap: var(--spacing-2xl);
 
-        @include respond(xl) {
+        @media (min-width: 1280px) {
             gap: var(--spacing-xl);
         }
     }
@@ -159,7 +159,7 @@
         display: flex;
     }
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         align-items: flex-end;
         display: flex;
         background-color: transparent;
@@ -173,7 +173,7 @@
         vertical-align: middle;
         padding: 0;
 
-        @include respond(md) {
+        @media (min-width: 768px) {
             width: 100%;
         }
 

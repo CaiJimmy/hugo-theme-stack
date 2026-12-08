@@ -1,5 +1,7 @@
 .section-card {
-    @include card-style;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border-radius: var(--card-border-radius);
     padding: var(--small-card-padding);
     display: flex;
     align-items: center;
@@ -65,18 +67,18 @@
 
     overflow-x: auto;
 
-    /// Limit the horizontal overlap to the container padding to prevent page overflow on mobile.
-    /// On desktop, it still allows the full shadow to be visible.
+    /* Limit the horizontal overlap to the container padding to prevent page overflow on mobile. */
+    /* On desktop, it still allows the full shadow to be visible. */
     --overlap-x: min(var(--shadow-overlap-x), var(--container-padding));
 
-    /// These values are computed from the shadow of the article-list--tile (which uses shadow-l1 and shadow-l2)
-    /// so that the shadow is not cut off, while staying within the viewport on small screens.
-    /// Clamp both sides to prevent page-level horizontal overflow.
+    /* These values are computed from the shadow of the article-list--tile (which uses shadow-l1 and shadow-l2) */
+    /* so that the shadow is not cut off, while staying within the viewport on small screens. */
+    /* Clamp both sides to prevent page-level horizontal overflow. */
     margin-left: calc(var(--overlap-x) * -1);
     margin-right: calc(var(--overlap-x) * -1);
     margin-bottom: calc(var(--shadow-overlap-y) * -1);
 
-    /// Smooth fade on both horizontal edges to avoid hard cuts where shadows are clamped.
+    /* Smooth fade on both horizontal edges to avoid hard cuts where shadows are clamped. */
     --subsection-mask-image: linear-gradient(
         to right,
         transparent 0%,
@@ -125,9 +127,9 @@
     }
 }
 
-// Only apply scroll-driven edge fades in browsers that support scroll timelines.
-// Browsers without support (e.g. Firefox) fall back to the static right-edge fade
-// defined by the explicit CSS variable declarations above.
+/* Only apply scroll-driven edge fades in browsers that support scroll timelines. */
+/* Browsers without support (e.g. Firefox) fall back to the static right-edge fade */
+/* defined by the explicit CSS variable declarations above. */
 @supports (animation-timeline: scroll(self inline)) {
     .subsection-list {
         animation: subsection-left-fade linear both, subsection-right-fade linear both;
