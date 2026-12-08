@@ -25,7 +25,7 @@ type Scheme = 'light' | 'dark';
 const PANZOOM_CDN = 'https://cdn.jsdelivr.net/npm/panzoom@9.4.3/+esm';
 
 function getScheme(): Scheme {
-    return document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light';
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 }
 
 function buildThemeConfig(cfg: MermaidConfig, scheme: Scheme) {

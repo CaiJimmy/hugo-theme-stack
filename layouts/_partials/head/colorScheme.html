@@ -25,15 +25,12 @@
         const colorSchemeItem = localStorage.getItem(colorSchemeKey);
         const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
 
-        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
-            /**
-             * Enable dark mode if:
-             * 1. If dark mode is set already (in local storage)
-             * 2. Auto mode & prefere color scheme is dark
-             */
-            document.documentElement.dataset.scheme = 'dark';
-        } else {
-            document.documentElement.dataset.scheme = 'light';
-        }
+        /**
+         * Enable dark mode if:
+         * 1. If dark mode is set already (in local storage)
+         * 2. Auto mode & prefere color scheme is dark
+         */
+        const isDark = colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode;
+        document.documentElement.classList.add(isDark ? 'dark' : 'light');
     })();
 </script>

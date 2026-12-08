@@ -36,7 +36,7 @@
 
         /// Called when Utterances is ready
         utterancesLoaded = true;
-        setUtterancesTheme(document.documentElement.dataset.scheme)
+        setUtterancesTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light')
     });
 
     window.addEventListener('onColorSchemeChange', (e) => {

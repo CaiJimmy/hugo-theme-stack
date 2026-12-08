@@ -307,13 +307,13 @@
     }
 }
 
-:root[data-scheme="light"]  {
+:root.light {
     #dsqjs .dsqjs-disqus-logo {
         background-position: 0 -7px;
     }
 }
 
-:root[data-scheme="dark"]  {
+:root.dark {
     #dsqjs {
         --t-s: rgba(255,255,255,0.9);
         --alt: #3e4b5e;

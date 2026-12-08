@@ -9,7 +9,7 @@
     import Artalk from '{{ hugo.Data.external.Artalk.Script }}';
 
     function isDarkMode() {
-        return document.documentElement.dataset.scheme === 'dark';
+        return document.documentElement.classList.contains('dark');
     }
 
     const artalkInstance = Artalk.init({

@@ -41,7 +41,7 @@
         window.addEventListener("onColorSchemeChange", handler);
 
         function handler() {
-            if (document.documentElement.dataset.scheme === "light") {
+            if (!document.documentElement.classList.contains("dark")) {
                 setGiscusTheme('{{- .lightTheme -}}');
             } else {
                 setGiscusTheme('{{- .darkTheme -}}');

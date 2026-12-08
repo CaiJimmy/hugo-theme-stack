@@ -7,7 +7,7 @@
         components: ['embed'],
         url: '{{ $.Permalink }}',
         max_shown_comments: {{ .max_shown_comments }},
-        theme: document.documentElement.dataset.scheme,
+        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
         page_title: '{{ $.Title }}',
         locale: '{{ .locale }}',
         show_email_subscription: {{ .show_email_subscription }}
