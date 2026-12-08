@@ -1,11 +1,10 @@
-@import "../../breakpoints";
-@import "../../mixins";
-
 .artalk-container {
-    @include card-style;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border-radius: var(--card-border-radius);
     padding: 5px;
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         padding: var(--card-padding);
     }
 }

@@ -13,26 +13,26 @@
         width: 100%;
         max-width: var(--right-sidebar-max-width);
 
-        /// Display right sidebar when min-width: lg
-        @include respond(lg) {
+        /* Display right sidebar when min-width: lg */
+        @media (min-width: 1024px) {
             display: flex;
         }
     }
 
     &.extended {
-        @include respond(md) {
+        @media (min-width: 768px) {
             max-width: 1024px;
             --left-sidebar-max-width: 25%;
             --right-sidebar-max-width: 30%;
         }
 
-        @include respond(lg) {
+        @media (min-width: 1024px) {
             max-width: 1280px;
             --left-sidebar-max-width: 20%;
             --right-sidebar-max-width: 30%;
         }
 
-        @include respond(xl) {
+        @media (min-width: 1280px) {
             max-width: 1536px;
             --left-sidebar-max-width: 15%;
             --right-sidebar-max-width: 25%;
@@ -40,17 +40,17 @@
     }
 
     &.compact {
-        @include respond(md) {
+        @media (min-width: 768px) {
             --left-sidebar-max-width: 25%;
             max-width: 768px;
         }
 
-        @include respond(lg) {
+        @media (min-width: 1024px) {
             max-width: 1024px;
             --left-sidebar-max-width: 20%;
         }
 
-        @include respond(xl) {
+        @media (min-width: 1280px) {
             max-width: 1280px;
         }
     }
@@ -62,7 +62,7 @@
 
     &.on-phone--column {
         flex-direction: column;
-        @include respond(md) {
+        @media (min-width: 768px) {
             flex-direction: row;
         }
     }
@@ -81,7 +81,7 @@ main.main {
     flex-direction: column;
     gap: var(--section-separation);
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         padding-top: var(--main-top-padding);
     }
 }
@@ -93,7 +93,7 @@ main.main {
     gap: var(--section-separation);
     padding-top: var(--main-top-padding);
 
-    @include respond(md) {
+    @media (min-width: 768px) {
         padding-top: 0;
     }
 }

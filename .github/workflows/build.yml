@@ -22,8 +22,6 @@ jobs:
       matrix:
         # min: the version declared in config/_default/module.toml
         hugo: [min, latest]
-    env:
-      DART_SASS_VERSION: 1.108.2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -50,11 +48,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/hugo"
           curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP/hugo" hugo
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
-
-      - name: Install Dart Sass
-        run: |
-          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
       - name: Build demo
         working-directory: demo

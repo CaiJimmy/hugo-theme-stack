@@ -31,7 +31,9 @@
 
     input {
         padding: 40px 20px 20px;
-        @include card-style;
+        background-color: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        border-radius: var(--card-border-radius);
         color: var(--card-text-color-main);
         width: 100%;
         border: 0;

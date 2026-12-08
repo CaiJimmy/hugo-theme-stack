@@ -7,7 +7,9 @@
     article {
         display: flex;
         flex-direction: column;
-        @include card-style;
+        background-color: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        border-radius: var(--card-border-radius);
         overflow: hidden;
 
         transition: box-shadow 0.3s ease;
@@ -41,7 +43,7 @@
     color: var(--card-text-color-main);
     font-size: 2.2rem;
 
-    @include respond(xl) {
+    @media (min-width: 1280px) {
         font-size: 2.4rem;
     }
 
@@ -60,7 +62,7 @@
     line-height: 1.5;
     margin: 0;
     font-size: 1.75rem;
-    @include respond(xl) {
+    @media (min-width: 1280px) {
         font-size: 2rem;
     }
 }
@@ -125,7 +127,9 @@
 
 /* Compact style article list */
 .article-list--compact {
-    @include card-style;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border-radius: var(--card-border-radius);
     --image-size: var(--article-compact-image-size);
 
     article {
@@ -151,7 +155,7 @@
             margin: 0;
             font-size: 1.6rem;
 
-            @include respond(md) {
+            @media (min-width: 768px) {
                 font-size: 1.8rem;
             }
         }
@@ -178,7 +182,9 @@
         position: relative;
         width: var(--article-tile-width);
         height: var(--article-tile-height);
-        @include card-style;
+        background-color: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        border-radius: var(--card-border-radius);
         overflow: hidden;
         transition: box-shadow 0.3s ease;
 
@@ -221,7 +227,7 @@
             z-index: 2;
             padding: 15px;
 
-            @include respond(sm) {
+            @media (min-width: 640px) {
                 padding: 20px;
             }
         }
@@ -231,7 +237,7 @@
             font-weight: 500;
             color: var(--card-text-color-main);
 
-            @include respond(sm) {
+            @media (min-width: 640px) {
                 font-size: 2.2rem;
             }
         }
@@ -270,7 +276,7 @@
     }
 }
 
-// Mermaid diagram wrapper with expand toolbar
+/* Mermaid diagram wrapper with expand toolbar */
 .mermaid-wrapper {
     position: relative;
     margin: 1rem 0;
@@ -315,7 +321,7 @@
     }
 }
 
-// Mermaid fullscreen modal
+/* Mermaid fullscreen modal */
 .mermaid-modal {
     display: none;
     position: fixed;
@@ -391,7 +397,7 @@
     }
 }
 
-// Off-screen container for pre-rendering alternate theme
+/* Off-screen container for pre-rendering alternate theme */
 .mermaid-offscreen {
     position: absolute;
     left: -9999px;

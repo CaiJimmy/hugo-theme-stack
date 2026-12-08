@@ -2,7 +2,7 @@
     &.hide-sidebar-sm .left-sidebar {
         display: none;
 
-        @include respond(md) {
+        @media (min-width: 768px) {
             display: inherit;
         }
     }
@@ -74,16 +74,20 @@
 
     &>ul {
         padding: 0 1em;
+        --toc-indent: 1em;
     }
 
     li {
         margin: var(--spacing-md) 0 var(--spacing-md) var(--spacing-lg);
         padding: var(--spacing-xs);
+        /* Distance from the ToC's left edge to this item, used to stretch the active link to that edge */
+        --toc-item-indent: calc(var(--toc-indent, 0px) + var(--spacing-lg) + var(--spacing-xs));
 
         &>ol,
         &>ul {
             margin-top: var(--spacing-sm);
             padding-left: var(--spacing-sm);
+            --toc-indent: calc(var(--toc-item-indent) + var(--spacing-sm));
             margin-bottom: calc(var(--spacing-xs) * -1);
 
             &>li:last-child {
@@ -93,38 +97,11 @@
     }
 
     li.active-class>a {
+        display: block;
         border-left: var(--heading-border-size) solid var(--accent-color);
         font-weight: bold;
-    }
-
-    ul li.active-class>a {
-        display: block;
-    }
-
-    @function repeat($str, $n) {
-        $result: "";
-
-        @for $_ from 0 to $n {
-            $result: $result + $str;
-        }
-
-        @return $result;
-    }
-
-    // Support up to 6 levels of indentation for lists in ToCs
-    @for $i from 0 to 5 {
-        &>ul #{repeat("> li > ul", $i)}>li.active-class>a {
-            $n: 25 + $i * 35;
-            margin-left: calc(-#{$n}px - 1em);
-            padding-left: calc(#{$n}px + 1em - var(--heading-border-size));
-        }
-
-        &>ol #{repeat("> li > ol", $i)}>li.active-class>a {
-            $n: 9 + $i * 35;
-            margin-left: calc(-#{$n}px - 1em);
-            padding-left: calc(#{$n}px + 1em - var(--heading-border-size));
-            display: block;
-        }
+        margin-left: calc(-1 * var(--toc-item-indent));
+        padding-left: calc(var(--toc-item-indent) - var(--heading-border-size));
     }
 }
 
@@ -146,7 +123,7 @@
     padding: 0 var(--card-padding);
     margin-top: var(--spacing-lg);
 
-    @include respond(lg) {
+    @media (min-width: 1024px) {
         display: none;
     }
 
@@ -276,16 +253,48 @@
             }
         }
 
-        $alert-types: note, tip, important, warning, caution;
+        &.alert-note {
+            border-color: var(--alert-note-color);
+            background-color: var(--alert-note-background);
 
-        @each $type in $alert-types {
-            &.alert-#{$type} {
-                border-color: var(--alert-#{$type}-color);
-                background-color: var(--alert-#{$type}-background);
+            .alert-title {
+                color: var(--alert-note-color);
+            }
+        }
 
-                .alert-title {
-                    color: var(--alert-#{$type}-color);
-                }
+        &.alert-tip {
+            border-color: var(--alert-tip-color);
+            background-color: var(--alert-tip-background);
+
+            .alert-title {
+                color: var(--alert-tip-color);
+            }
+        }
+
+        &.alert-important {
+            border-color: var(--alert-important-color);
+            background-color: var(--alert-important-background);
+
+            .alert-title {
+                color: var(--alert-important-color);
+            }
+        }
+
+        &.alert-warning {
+            border-color: var(--alert-warning-color);
+            background-color: var(--alert-warning-background);
+
+            .alert-title {
+                color: var(--alert-warning-color);
+            }
+        }
+
+        &.alert-caution {
+            border-color: var(--alert-caution-color);
+            background-color: var(--alert-caution-background);
+
+            .alert-title {
+                color: var(--alert-caution-color);
             }
         }
     }
@@ -335,7 +344,7 @@
         word-break: break-all;
         padding: var(--card-padding);
 
-        //  keep Codeblocks LTR
+        /* keep Codeblocks LTR */
         [dir="rtl"] & {
             direction: ltr;
         }
@@ -351,13 +360,13 @@
     .highlight {
         position: relative;
 
-        // The Chroma stylesheet paints the background, so the padding goes on its element
+        /* The Chroma stylesheet paints the background, so the padding goes on its element */
         > .chroma {
             padding: var(--card-padding);
             margin: 0;
         }
 
-        // <pre> elements inside the line number table
+        /* <pre> elements inside the line number table */
         .chroma .chroma {
             padding: 0;
             margin: 0;
@@ -369,7 +378,7 @@
             }
         }
 
-        // keep Codeblocks LTR
+        /* keep Codeblocks LTR */
         [dir="rtl"] & {
             direction: ltr;
         }
@@ -458,7 +467,7 @@
         }
     }
 
-    /// Negative margins
+    /* Negative margins */
     blockquote,
     figure,
     .highlight,
@@ -472,7 +481,7 @@
         width: calc(100% + var(--card-padding) * 2);
     }
 
-    /// Make long KaTeX equations scrollable in the x-axis
+    /* Make long KaTeX equations scrollable in the x-axis */
     .katex-display>.katex {
         overflow-x: auto;
         overflow-y: hidden;

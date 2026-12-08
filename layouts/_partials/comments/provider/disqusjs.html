@@ -2,7 +2,7 @@
 {{- $disqusjs := .Site.Params.Comments.disqusjs -}}
 {{- if and (not $pc.Disable) (and $disqusjs.Shortname $disqusjs.ApiKey) -}}
 
-{{- $style := resources.Get "scss/partials/comments/disqusjs.scss" | toCSS (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import")) | minify -}}
+{{- $style := partial "helper/css.html" (dict "path" "css/partials/comments/disqusjs.css") -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 
 <div class="disqus-container">

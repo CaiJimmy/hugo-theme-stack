@@ -1,13 +1,15 @@
 .pagination {
     display: flex;
-    @include card-style;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border-radius: var(--card-border-radius);
     overflow: hidden;
 
     .hide-on-mobile,
     .pagination-link {
         display: none;
 
-        @include respond(md) {
+        @media (min-width: 768px) {
             display: flex;
         }
     }
@@ -27,7 +29,7 @@
         color: var(--card-text-color-secondary);
         text-decoration: none;
 
-        @include respond(md) {
+        @media (min-width: 768px) {
             min-width: 48px;
             padding: var(--spacing-md) 0;
         }
@@ -37,7 +39,7 @@
             flex: 0 0 var(--spacing-3xl);
             padding: var(--spacing-sm);
 
-            @include respond(md) {
+            @media (min-width: 768px) {
                 flex: 0 0 48px;
                 padding: var(--spacing-md);
             }
@@ -75,10 +77,12 @@
 
 #pagination-jump-dialog {
     border: none;
-    @include card-style;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border-radius: var(--card-border-radius);
     box-shadow: var(--shadow-l2);
     color: var(--body-text-color);
-    margin: auto; // Center dialog
+    margin: auto; /* Center dialog */
     width: calc(100% - (var(--container-padding) * 2));
     max-width: 320px;
     padding: var(--card-padding);
@@ -139,7 +143,7 @@
                 width: 100%;
                 min-width: 0;
                 padding: 0 var(--spacing-md);
-                height: 44px; // Explicit height for perfect alignment
+                height: 44px; /* Explicit height for perfect alignment */
                 border: 1.5px solid var(--card-separator-color);
                 border-radius: 6px;
                 background-color: var(--body-background);
@@ -172,7 +176,7 @@
                 align-items: center;
                 justify-content: center;
                 padding: 0 var(--spacing-xl);
-                height: 44px; // Match input height
+                height: 44px; /* Match input height */
                 background-color: var(--accent-color);
                 color: var(--accent-color-text);
                 border: none;
@@ -216,44 +220,44 @@
             }
         }
     }
+}
 
-    @keyframes scale-up {
-        from {
-            opacity: 0;
-            transform: scale(0.9);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
+@keyframes scale-up {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
     }
-
-    @keyframes scale-down {
-        from {
-            opacity: 1;
-            transform: scale(1);
-        }
-        to {
-            opacity: 0;
-            transform: scale(0.95);
-        }
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
+}
 
-    @keyframes backdrop-fade-in {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
+@keyframes scale-down {
+    from {
+        opacity: 1;
+        transform: scale(1);
     }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
 
-    @keyframes backdrop-fade-out {
-        from {
-            opacity: 1;
-        }
-        to {
-            opacity: 0;
-        }
+@keyframes backdrop-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes backdrop-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
     }
 }
