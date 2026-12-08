@@ -19,7 +19,7 @@
 
     --section-separation: 40px;
 
-    &[data-scheme="dark"] {
+    &.dark {
         --body-background: #303030;
         --accent-color: #ecf0f1;
         --accent-color-darker: #bdc3c7;
@@ -67,7 +67,7 @@
         --small-card-padding: 25px;
     }
 
-    &[data-scheme="dark"] {
+    &.dark {
         --card-background: #424242;
         --card-background-selected: rgba(255, 255, 255, 0.16);
         --card-text-color-main: rgba(255, 255, 255, 0.9);
@@ -123,7 +123,7 @@
 
     --kbd-border-color: #dadada;
 
-    &[data-scheme="dark"] {
+    &.dark {
         --code-background-color: #272822;
         --code-text-color: rgba(255, 255, 255, 0.9);
 
@@ -148,13 +148,13 @@
     --shadow-l2: 0px var(--shadow-l2-y) var(--shadow-l2-blur) rgba(0, 0, 0, 0.04), 0px 2px 6px rgba(0, 0, 0, 0.04), 0px 0px 1px rgba(0, 0, 0, 0.04);
 }
 
-[data-scheme="light"] {
+.light {
     --pre-text-color: #272822;
     --pre-background-color: #fafafa;
     @import "partials/highlight/light.scss";
 }
 
-[data-scheme="dark"] {
+.dark {
     --pre-text-color: #f8f8f2;
     --pre-background-color: #272822;
     @import "partials/highlight/dark.scss";
@@ -198,7 +198,7 @@
     --mermaid-modal-btn-bg: #fff;
     --mermaid-modal-btn-hover: #ddd;
 
-    &[data-scheme="dark"] {
+    &.dark {
         --mermaid-toolbar-btn-bg: rgba(0, 0, 0, 0.85);
         --mermaid-toolbar-btn-text: #eee;
         --mermaid-modal-content-bg: #1e1e1e;
@@ -222,7 +222,7 @@
     --article-tile-overlay-bg: rgba(0, 0, 0, 0.25);
     --article-tile-text-color: #fff;
 
-    &[data-scheme="dark"] {
+    &.dark {
         --article-tile-overlay-bg: rgba(0, 0, 0, 0.45);
     }
 }

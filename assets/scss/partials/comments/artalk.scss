@@ -42,7 +42,7 @@
     }
 }
 
-[data-scheme="dark"] .artalk {
+.dark .artalk {
     --at-color-main: var(--accent-color);
     --at-color-link: var(--accent-color);
     --at-color-bg: var(--card-background);
@@ -71,10 +71,10 @@
     border-radius: var(--card-border-radius);
 }
 
-[data-scheme="dark"] .artalk .atk-avatar img {
+.dark .artalk .atk-avatar img {
     filter: brightness(0.75);
 }
 
-[data-scheme="dark"] .artalk .atk-send-btn {
+.dark .artalk .atk-send-btn {
     color: var(--accent-color-text);
 }

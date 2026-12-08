@@ -36,7 +36,7 @@
     if (event.origin !== "https://beaudar.lipk.org") return;
     /// Called when Beaudar is ready
     beaudarLoaded = true;
-    setBeaudarTheme(document.documentElement.dataset.scheme);
+    setBeaudarTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
   });
 
   window.addEventListener("onColorSchemeChange", (e) => {

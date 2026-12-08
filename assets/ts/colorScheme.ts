@@ -13,7 +13,7 @@ class StackColorScheme {
         else
             this.systemPreferScheme = 'light';
 
-        this.dispatchEvent(document.documentElement.dataset.scheme as colorScheme);
+        this.dispatchEvent(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 
         if (toggleEl)
             this.bindClick(toggleEl);
@@ -59,14 +59,11 @@ class StackColorScheme {
     }
 
     private setBodyClass() {
-        if (this.isDark()) {
-            document.documentElement.dataset.scheme = 'dark';
-        }
-        else {
-            document.documentElement.dataset.scheme = 'light';
-        }
+        const scheme = this.isDark() ? 'dark' : 'light';
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(scheme);
 
-        this.dispatchEvent(document.documentElement.dataset.scheme as colorScheme);
+        this.dispatchEvent(scheme);
     }
 
     private getSavedScheme(): colorScheme {
