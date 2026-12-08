@@ -17,7 +17,7 @@ body:
     id: hugo-version
     attributes:
       label: Hugo version
-      description: "What is the version of Hugo you are using? (Note: this theme does not support non-extended version of Hugo)"
+      description: "What is the version of Hugo you are using? (Note: this theme requires Dart Sass to be installed)"
       placeholder: ex. 0.100.0
     validations:
       required: true
