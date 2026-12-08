@@ -74,16 +74,20 @@
 
     &>ul {
         padding: 0 1em;
+        --toc-indent: 1em;
     }
 
     li {
         margin: var(--spacing-md) 0 var(--spacing-md) var(--spacing-lg);
         padding: var(--spacing-xs);
+        /* Distance from the ToC's left edge to this item, used to stretch the active link to that edge */
+        --toc-item-indent: calc(var(--toc-indent, 0px) + var(--spacing-lg) + var(--spacing-xs));
 
         &>ol,
         &>ul {
             margin-top: var(--spacing-sm);
             padding-left: var(--spacing-sm);
+            --toc-indent: calc(var(--toc-item-indent) + var(--spacing-sm));
             margin-bottom: calc(var(--spacing-xs) * -1);
 
             &>li:last-child {
@@ -93,68 +97,11 @@
     }
 
     li.active-class>a {
+        display: block;
         border-left: var(--heading-border-size) solid var(--accent-color);
         font-weight: bold;
-    }
-
-    ul li.active-class>a {
-        display: block;
-    }
-
-    /* Indentation for up to 5 levels of nested lists in ToCs */
-    & > ul > li.active-class > a {
-        margin-left: calc(-25px - 1em);
-        padding-left: calc(25px + 1em - var(--heading-border-size));
-    }
-
-    & > ol > li.active-class > a {
-        margin-left: calc(-9px - 1em);
-        padding-left: calc(9px + 1em - var(--heading-border-size));
-        display: block;
-    }
-
-    & > ul > li > ul > li.active-class > a {
-        margin-left: calc(-60px - 1em);
-        padding-left: calc(60px + 1em - var(--heading-border-size));
-    }
-
-    & > ol > li > ol > li.active-class > a {
-        margin-left: calc(-44px - 1em);
-        padding-left: calc(44px + 1em - var(--heading-border-size));
-        display: block;
-    }
-
-    & > ul > li > ul > li > ul > li.active-class > a {
-        margin-left: calc(-95px - 1em);
-        padding-left: calc(95px + 1em - var(--heading-border-size));
-    }
-
-    & > ol > li > ol > li > ol > li.active-class > a {
-        margin-left: calc(-79px - 1em);
-        padding-left: calc(79px + 1em - var(--heading-border-size));
-        display: block;
-    }
-
-    & > ul > li > ul > li > ul > li > ul > li.active-class > a {
-        margin-left: calc(-130px - 1em);
-        padding-left: calc(130px + 1em - var(--heading-border-size));
-    }
-
-    & > ol > li > ol > li > ol > li > ol > li.active-class > a {
-        margin-left: calc(-114px - 1em);
-        padding-left: calc(114px + 1em - var(--heading-border-size));
-        display: block;
-    }
-
-    & > ul > li > ul > li > ul > li > ul > li > ul > li.active-class > a {
-        margin-left: calc(-165px - 1em);
-        padding-left: calc(165px + 1em - var(--heading-border-size));
-    }
-
-    & > ol > li > ol > li > ol > li > ol > li > ol > li.active-class > a {
-        margin-left: calc(-149px - 1em);
-        padding-left: calc(149px + 1em - var(--heading-border-size));
-        display: block;
+        margin-left: calc(-1 * var(--toc-item-indent));
+        padding-left: calc(var(--toc-item-indent) - var(--heading-border-size));
     }
 }
 
