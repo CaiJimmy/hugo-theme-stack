@@ -34,8 +34,8 @@
     width: 100%;
     position: relative;
 
-    --sidebar-avatar-size: 100px;
-    --sidebar-element-separation: var(--spacing-lg);
+    --sidebar-avatar-size: clamp(100px, calc(100px + (100vw - 1280px) * 0.078125), 120px);
+    --sidebar-element-separation: clamp(var(--spacing-lg), calc(var(--spacing-lg) + (100vw - 1280px) * 0.0195312), var(--spacing-xl));
     --emoji-size: 40px;
     --emoji-font-size: 20px;
 
@@ -44,12 +44,6 @@
         padding-top: var(--main-top-padding);
         padding-bottom: var(--main-top-padding);
         max-height: 100vh;
-    }
-
-    @media (min-width: 1536px) {
-        --sidebar-avatar-size: 120px;
-        --sidebar-element-separation: var(--spacing-xl);
-        --emoji-size: 40px;
     }
 
     &.sticky {
@@ -71,11 +65,7 @@
             }
 
             .site-name {
-                font-size: 1.4rem;
-
-                @media (min-width: 1536px) {
-                    font-size: 1.75rem;
-                }
+                font-size: clamp(1.4rem, calc(1.4rem + (100vw - 1280px) * 0.0136719), 1.75rem);
             }
 
             .site-description {
@@ -151,22 +141,14 @@
     .site-name {
         color: var(--accent-color);
         margin: 0;
-        font-size: 1.6rem;
-
-        @media (min-width: 1536px) {
-            font-size: 1.8rem;
-        }
+        font-size: clamp(1.6rem, calc(1.6rem + (100vw - 1280px) * 0.0078125), 1.8rem);
     }
 
     .site-description {
         color: var(--body-text-color);
         font-weight: normal;
         margin: 0;
-        font-size: 1.4rem;
-
-        @media (min-width: 1536px) {
-            font-size: 1.6rem;
-        }
+        font-size: clamp(1.4rem, calc(1.4rem + (100vw - 1280px) * 0.0078125), 1.6rem);
     }
 }
 

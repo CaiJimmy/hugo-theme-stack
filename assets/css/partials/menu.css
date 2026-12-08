@@ -141,18 +141,10 @@
 
     padding: var(--spacing-2xl);
 
-    @media (min-width: 1280px) {
-        padding: 15px 0;
-    }
-
     &,
     .menu-bottom-section ol {
         flex-direction: column;
-        gap: var(--spacing-2xl);
-
-        @media (min-width: 1280px) {
-            gap: var(--spacing-xl);
-        }
+        gap: clamp(var(--spacing-xl), calc(var(--spacing-2xl) - (100vw - 1024px) * 0.0195312), var(--spacing-2xl));
     }
 
     &.show {
