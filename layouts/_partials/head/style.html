@@ -1,3 +1,10 @@
-{{ $sass := resources.Get "scss/style.scss" }}
-{{ $style := $sass | toCSS (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import")) | minify | resources.Fingerprint "sha256" }}
+{{- $highlight := .Site.Params.article.highlight -}}
+{{- $chromaOptions := dict "modeSelector" true "omitClassComments" true -}}
+{{- $chromaLight := css.ChromaStyles (merge $chromaOptions (dict "targetPath" "css/chroma-light.css" "mode" "light" "style" ($highlight.lightStyle | default "monokailight"))) -}}
+{{- $chromaDark := css.ChromaStyles (merge $chromaOptions (dict "targetPath" "css/chroma-dark.css" "mode" "dark" "style" ($highlight.darkStyle | default "monokai"))) -}}
+
+{{- $sass := resources.Get "scss/style.scss" | toCSS (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import")) -}}
+
+{{/* Chroma first, so the theme's rules (and custom.scss) win over it at equal specificity */}}
+{{- $style := slice $chromaLight $chromaDark $sass | resources.Concat "scss/style.css" | minify | resources.Fingerprint "sha256" -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
