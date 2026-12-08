@@ -1,17 +1,17 @@
 /*
 *   Breakpoints (media queries cannot use custom properties, so these values are written out in each @media):
 *   sm: 640px, md: 768px, lg: 1024px, xl: 1280px, 2xl: 1536px
+*
+*   Sizes that change with the viewport use clamp() instead of media queries:
+*   clamp(MIN, calc(A + (100vw - FROM) * RATE), MAX) goes linearly from A at viewport width FROM to B at TO,
+*   where RATE = (B - A) / (TO - FROM) with rem counted as 10px, and stays at A / B outside that range.
 */
 
 /*
 *   Global style
 */
 :root {
-    --main-top-padding: 35px;
-
-    @media (min-width: 1280px) {
-        --main-top-padding: 50px;
-    }
+    --main-top-padding: clamp(35px, calc(35px + (100vw - 1024px) * 0.0585938), 50px);
 
     --body-background: #f5f5fa;
 
@@ -56,21 +56,8 @@
 
     --card-border-radius: 10px;
 
-    --card-padding: 20px;
-
-    @media (min-width: 768px) {
-        --card-padding: 25px;
-    }
-
-    @media (min-width: 1280px) {
-        --card-padding: 30px;
-    }
-
-    --small-card-padding: 25px 20px;
-
-    @media (min-width: 768px) {
-        --small-card-padding: 25px;
-    }
+    --card-padding: clamp(20px, calc(20px + (100vw - 640px) * 0.015625), 30px);
+    --small-card-padding: 25px clamp(20px, calc(20px + (100vw - 640px) * 0.0390625), 25px);
 
     &.dark {
         --card-background: #424242;
@@ -87,11 +74,7 @@
 */
 :root {
     --article-font-family: var(--base-font-family);
-    --article-font-size: 1.6rem;
-
-    @media (min-width: 768px) {
-        --article-font-size: 1.7rem;
-    }
+    --article-font-size: clamp(1.6rem, calc(1.6rem + (100vw - 640px) * 0.0078125), 1.7rem);
 
     --article-line-height: 1.85;
 }
@@ -165,11 +148,7 @@
 
 :root {
     --menu-icon-separation: 40px;
-    --container-padding: 15px;
-
-    @media (min-width: 768px) {
-        --container-padding: 20px;
-    }
+    --container-padding: clamp(15px, calc(15px + (100vw - 640px) * 0.0390625), 20px);
 
     --widget-separation: var(--section-separation);
 
@@ -183,15 +162,7 @@
     --spacing-3xl: 40px;
 
     /* Article image height variables */
-    --article-image-height: 150px;
-
-    @media (min-width: 768px) {
-        --article-image-height: 200px;
-    }
-
-    @media (min-width: 1280px) {
-        --article-image-height: 250px;
-    }
+    --article-image-height: clamp(150px, calc(150px + (100vw - 640px) * 0.15625), 250px);
 
     /* Mermaid component variables */
     --mermaid-toolbar-btn-bg: rgba(255, 255, 255, 0.95);
@@ -210,11 +181,7 @@
     }
 
     /* Article compact image size */
-    --article-compact-image-size: 50px;
-
-    @media (min-width: 768px) {
-        --article-compact-image-size: 60px;
-    }
+    --article-compact-image-size: clamp(50px, calc(50px + (100vw - 640px) * 0.078125), 60px);
 
     /* Widget icon size */
     --widget-icon-size: 32px;
