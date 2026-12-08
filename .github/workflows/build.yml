@@ -1,0 +1,64 @@
+name: Build
+
+on:
+  push:
+    branches: [master, v5]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    name: Demo (Hugo ${{ matrix.hugo }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # min: the version declared in config/_default/module.toml
+        hugo: [min, latest]
+    env:
+      DART_SASS_VERSION: 1.108.2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Hugo uses Go to resolve the demo's module replace of the theme
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: demo/go.mod
+          cache: false
+
+      - name: Resolve Hugo version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ matrix.hugo }}" = "min" ]; then
+            version=$(sed -nE 's/^[[:space:]]*min[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' config/_default/module.toml)
+          else
+            version=$(gh release view --repo gohugoio/hugo --json tagName --jq '.tagName | ltrimstr("v")')
+          fi
+          test -n "$version"
+          echo "HUGO_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Install Hugo ${{ env.HUGO_VERSION }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hugo"
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP/hugo" hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      - name: Install Dart Sass
+        run: |
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
+
+      - name: Build demo
+        working-directory: demo
+        # Any warning (deprecations included) fails the build
+        run: |
+          hugo version
+          hugo --gc --minify --panicOnWarning
